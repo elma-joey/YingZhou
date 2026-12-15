@@ -1,0 +1,190 @@
+/* 115master 2.8.42 puts its player directly under body. Leave other 115 pages alone. */
+.library-video-overlay [data-mask] > .flex-1 {
+  touch-action: none; user-select: none; -webkit-touch-callout: none;
+}
+.yz-gesture {
+  position: absolute; z-index: 45; top: 44%; left: 50%; transform: translate(-50%, -50%);
+  max-width: 94%; padding: 9px 14px; border-radius: 8px; pointer-events: none;
+  font-size: 14px; font-weight: 600; font-variant-numeric: tabular-nums;
+  white-space: pre; color: #a3f3d8; background: #0b141bea;
+}
+body:has(.library-video-overlay) > [data-yz-toast] {
+  inset: 8px auto auto 50% !important; transform: translateX(-50%); width: max-content;
+  max-width: 72%; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font-size: 12px;
+}
+html.yz-narrow .library-video-overlay {
+  zoom: var(--yz-zoom, 1);
+  padding: 0;
+  background: #101315;
+  overscroll-behavior: contain;
+  overflow: hidden;
+}
+.library-video-overlay > .video-cinema-shell {
+  width: 100%; max-width: none; height: 100%; gap: 0; min-width: 0;
+}
+.library-video-overlay .video-cinema-shell > div:has(> div > button[aria-label="关闭播放器"]) {
+  padding: 4px 10px; min-height: 52px; gap: 6px; background: #101719; align-items: center;
+}
+.library-video-overlay .video-cinema-shell:has(> div > div > button[aria-label="关闭播放器"])
+  .x-player-header-group:has(button[aria-label="关闭播放器"]) { display: none }
+.library-video-overlay .video-cinema-shell > div > div > button[aria-label] {
+  width: 42px; height: 42px; flex-shrink: 0;
+}
+.library-video-overlay .video-cinema-card {
+  flex: 1 1 auto; min-height: 0; border: 0; border-radius: 0; box-shadow: none;
+}
+.library-video-overlay [data-video-page] {
+  height: 100%; min-height: 0; background: #121215; overflow: hidden;
+}
+.library-video-overlay [data-video-page] > div:first-child { flex: none; position: relative; z-index: 2 }
+.library-video-overlay [data-video-page] > div:nth-child(2) {
+  position: relative; z-index: 1;
+  flex: 1 1 auto; min-height: 0; overflow-y: auto; overflow-x: hidden;
+  padding: 16px 12px 32px; overscroll-behavior: contain;
+}
+/* Reserve a row for the sources instead of squeezing the title beside them. */
+.yz-narrow [data-video-page] .yz-movie-title { display: none }
+.yz-narrow [data-video-page] .yz-movie-tabs {
+  position: static; display: flex; flex-wrap: wrap; width: 100%; height: auto;
+}
+.yz-narrow [data-video-page] .yz-movie-tabs > .tab {
+  flex: 1 0 auto; padding-inline: 8px; min-height: 44px;
+}
+.yz-narrow [data-video-page] :has(> .yz-movie-tabs) { gap: 16px }
+/* Inline-size containment can trap fixed menus inside the 16:9 clipping box. */
+.library-video-overlay [data-video-player-shell] { container-type: normal }
+.library-video-overlay [data-video-player-shell] video { object-fit: contain }
+.library-video-overlay:not(.library-video-overlay--expanded) [data-video-player-shell] {
+  aspect-ratio: 16/9; min-height: 260px; max-height: 70dvh;
+}
+.library-video-overlay--expanded [data-video-page] > div:first-child,
+.library-video-overlay--expanded [data-video-player-shell] {
+  height: 100dvh; max-height: 100%; aspect-ratio: auto;
+}
+.library-video-overlay--expanded [data-video-page] > div:nth-child(2) { display: none }
+.library-video-overlay [data-mask] > div:first-child > div.relative {
+  padding: 6px 8px; gap: 6px; align-items: flex-start;
+}
+.library-video-overlay [data-mask] > div:first-child > div.relative > :first-child {
+  min-width: 0; flex: 1; font-size: 12px; line-height: 1.35; overflow-wrap: anywhere;
+}
+.library-video-overlay [data-mask] > div:first-child > div.relative > :last-child { flex-shrink: 0 }
+.library-video-overlay [data-mask] > div:first-child :is(h1,h2,h3) {
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 14px; line-height: 20px;
+}
+.library-video-overlay [data-mask] > div:last-child > div.relative {
+  padding: 0 9px 5px;
+}
+.library-video-overlay [data-mask] .x-player-btn {
+  min-height: 38px; height: 38px; min-width: 36px;
+}
+.library-video-overlay [data-mask] .x-player-btn-text { padding-inline: 5px; font-size: 13px }
+.library-video-overlay [data-mask] [class~="group/control"] { width: 36px !important }
+.library-video-overlay [data-mask] [class~="group/control"] { position: relative }
+.library-video-overlay [data-mask] [class~="group/control"] > .overflow-hidden {
+  position: absolute; bottom: 100%; left: 0; margin: 0 !important; border-radius: 10px; background: #101719;
+}
+.library-video-overlay [data-mask] [class~="group/control"]:has(input) > .overflow-hidden { left: auto; right: 0 }
+.library-video-overlay [data-mask] [class~="group/progress"] > div:first-child {
+  padding-block: 19px; touch-action: none; user-select: none; -webkit-touch-callout: none;
+}
+.library-video-overlay [data-mask] [class~="group/progress"] > div:first-child > div:first-child {
+  height: 6px;
+}
+.library-video-overlay [data-mask] [data-dragging="true"] > div:first-child > div:first-child {
+  height: 8px;
+}
+.library-video-overlay [data-mask] .flex:has(> div > .x-player-btn) { min-width: 0 }
+@media (max-width: 650px) {
+  .library-video-overlay [data-mask] > div:last-child > div.relative > .justify-between {
+    flex-direction: column; gap: 0; padding-top: 0;
+  }
+  .library-video-overlay [data-mask] > div:last-child > div.relative > .justify-between > div {
+    width: 100%; justify-content: space-between; gap: 0;
+  }
+  .library-video-overlay [data-mask] > div:last-child .app-font-time {
+    display: inline-flex; font-size: 11px; padding-inline: 2px; gap: 2px;
+  }
+  .library-video-overlay [data-mask] > div:last-child .x-player-btn-text { max-width: 62px; padding-inline: 2px; font-size: 12px }
+  .library-video-overlay [data-mask] .x-player-btn-text span { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap }
+  .library-video-overlay [data-mask] > div:first-child > div.relative > :first-child:not(.text-error):not(:only-child) {
+    display: none;
+  }
+  .library-video-overlay [data-mask] > div:first-child > div.relative { justify-content: flex-end }
+  .library-video-overlay [data-mask] > div:first-child .text-error { max-height: 64px; overflow-y: auto }
+}
+@media (orientation: landscape) and (max-height: 540px) {
+  .library-video-overlay:not(.library-video-overlay--expanded) [data-video-player-shell] {
+    height: calc(100dvh - 56px); max-height: 100dvh; min-height: 0; aspect-ratio: auto;
+  }
+  .library-video-overlay:not(.library-video-overlay--expanded) [data-video-page] { overflow-y: auto }
+  .library-video-overlay:not(.library-video-overlay--expanded) [data-video-page] > div:nth-child(2) {
+    flex: none; overflow: visible;
+  }
+}
+
+/* Use the visible overlay, including the space below the video in portrait.
+   Keep the original Vue nodes and their outside-tap / Escape behavior. */
+.library-video-overlay [data-video-player-shell] .x-popup {
+  --yz-gap: max(12px, env(safe-area-inset-left), env(safe-area-inset-right));
+  --yz-cap: calc(var(--yz-visible-h,100dvh) - 2 * var(--yz-gap) - env(safe-area-inset-top) - env(safe-area-inset-bottom));
+  position: fixed !important;
+  inset: auto !important;
+  left: var(--yz-center-x,50%) !important;
+  top: var(--yz-center-y,50%) !important;
+  translate: none !important;
+  transform: translate(-50%,-50%) !important;
+  box-sizing: border-box; width: max-content;
+  max-width: calc(var(--yz-visible-w,100vw) - 2 * var(--yz-gap)) !important;
+  max-height: var(--yz-cap) !important;
+  overflow: auto !important; overscroll-behavior: contain; touch-action: pan-y;
+  background: #151c20fa; border-radius: 16px; box-shadow: 0 8px 32px #0009;
+  z-index: 70;
+}
+.library-video-overlay [data-video-player-shell] .x-player-popup.x-popup {
+  transform: translate(-50%,clamp(-50%,var(--yz-drop,-50%),calc(var(--yz-cap) / 2 - 100%))) !important;
+}
+.library-video-overlay [data-video-player-shell] .x-popup > * {
+  min-width: 0; max-width: 100%; box-sizing: border-box;
+}
+/* The settings component already applies its own -50% translate utilities. */
+.library-video-overlay [data-video-player-shell] .x-popup.ui-glass-panel {
+  width:42rem; transform:none !important;
+}
+.library-video-overlay [data-video-player-shell] .x-popup.ui-glass-panel > div {
+  height:min(80dvh,calc(var(--yz-cap) - 4px));
+}
+.library-video-overlay .x-popup > .menu { flex-wrap: nowrap; width: max-content; min-width: min(144px,100%) }
+.library-video-overlay .x-popup:has(> .menu) {min-width: min(144px,90vw)}
+.library-video-overlay .x-popup > .menu li { flex: none; min-width: 0; max-width:100% }
+.library-video-overlay .x-popup > .menu li > :is(a,button) > span { min-width:0; overflow-wrap:anywhere; white-space:normal }
+.library-video-overlay .x-popup > .menu li > a { min-height: 40px; overflow-wrap: anywhere }
+.library-video-overlay [data-video-player-shell] .x-popup.yz-rates {width:296px}
+.library-video-overlay .x-popup.yz-rates > .menu {
+  width: 100%; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:5px;
+}
+.library-video-overlay .x-popup.yz-rates > .menu a {
+  justify-content:center; padding: 8px 5px; border-radius:10px; background-color:#ffffff0a;
+}
+.library-video-overlay .x-popup:has([data-marker-mark-in]) > div {
+  max-height: none; width: 360px;
+}
+.library-video-overlay .x-popup:has([data-marker-mark-in]) > div > ul {
+  max-height: min(38dvh,280px); overscroll-behavior: auto;
+}
+.library-video-overlay .x-popup:has([data-marker-mark-in]) li {
+  padding: 4px; gap: 5px;
+}
+.library-video-overlay .x-popup:has([data-marker-mark-in]) li button {
+  min-width: 32px; min-height: 36px; font-size: 12px;
+}
+.library-video-overlay .x-popup:has([data-marker-mark-in]) li [data-marker-delete] {
+  margin-left: 4px;
+}
+.library-video-overlay .x-popup :is([data-marker-mark-in],[data-marker-mark-out]) { min-height:40px }
+.library-video-overlay [data-marker-quick-rename] {
+  left:50% !important; box-sizing:border-box; width:max-content; max-width:100%;
+}
+.library-video-overlay [data-marker-quick-rename] input {min-width:0;flex:1 1 auto}
+.library-video-overlay [data-marker-quick-rename] button {min-height:34px;min-width:32px}
+.library-video-overlay .x-popup:has([data-marker-mark-in]) :is(kbd,div:last-child:has(> span > kbd)) {display:none}

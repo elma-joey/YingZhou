@@ -1,0 +1,235 @@
+/* 115master Fusion+ 2.8.42. Keep web controls and Vue event handlers intact. */
+html.yz-narrow #my-app { zoom: var(--yz-zoom,1) }
+.library-spotify-shell.yz-phone {
+  --main-content-gutter: 10px;
+  --ui-header-offset: 0px;
+  --yz-mint: #86e6c8;
+  --yz-surface: #20282c;
+  --yz-cols: 2;
+  touch-action: manipulation;
+}
+.yz-phone > div:first-child { --sider-width: 0px !important; min-width: 0 }
+.yz-phone aside[aria-label="主导航"] { display: none !important }
+.yz-phone [data-ui-mobile-sider-trigger] {
+  display: flex !important; width: 44px; height: 44px;
+  background: var(--yz-surface); color: var(--yz-mint); border: none;
+}
+.yz-phone.yz-wall [data-ui-mobile-sider-trigger] {
+  position: fixed; top: 6px; left: 10px; right: auto; bottom: auto;
+  z-index: var(--ui-z-fab,110); border-radius: 14px; box-shadow: none;
+}
+html.yz-narrow dialog[open]:has([data-ui-mobile-sider]) { display: flex !important }
+/* Keep all shortcuts above the sync panel; scroll the entire drawer, never a single row. */
+html.yz-narrow dialog:has([data-ui-mobile-sider]) {
+  --ui-drawer-size: min(90dvh, 52rem) !important;
+}
+html.yz-narrow [data-ui-mobile-sider] {
+  overflow-y: auto; overscroll-behavior: contain; padding: 0 14px 18px;
+}
+html.yz-narrow [data-ui-mobile-sider] > div {
+  flex: 0 0 auto; margin-top: 0;
+}
+html.yz-narrow [data-ui-mobile-sider] > div:first-child { padding-top: 8px }
+html.yz-narrow [data-ui-mobile-sider] > div:first-child > div:has(> ul) {
+  flex: none; overflow: visible; padding: 0;
+}
+html.yz-narrow [data-ui-mobile-sider] ul {
+  display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 6px;
+}
+html.yz-narrow [data-ui-mobile-sider] li { min-width: 0 }
+html.yz-narrow [data-ui-mobile-sider] li > button {
+  height: auto; min-height: 46px; font-size: 14px; padding: 8px 10px; gap: 4px;
+  box-shadow: inset 0 0 0 1px #ffffff16; border-radius: 12px;
+}
+html.yz-narrow [data-ui-mobile-sider] li > button > span:first-child { min-width: 0; gap: 6px }
+html.yz-narrow [data-ui-mobile-sider] li > button > span:first-child > span {
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+html.yz-narrow [data-ui-mobile-sider] li > button > span.tabular-nums {
+  font-size: 12px; flex-shrink: 0;
+}
+html.yz-narrow [data-ui-mobile-sider] > div:first-child > .mt-auto { padding-top: 6px }
+html.yz-narrow [data-ui-mobile-sider] button.w-full { min-height: 39px }
+html.yz-narrow [data-ui-mobile-sider] li > button.w-full { min-height: 46px }
+.yz-scrape { display: none }
+dialog.yz-jobs[open] {
+  box-sizing: border-box; width: min(100%,500px); max-width: 100%; max-height: 90dvh;
+  margin: auto auto 0; padding: 8px 18px 16px; color: #eef6f5; background: #171f22;
+  border: 1px solid #ffffff16; border-radius: 24px 24px 0 0; overflow: auto;
+  font-size: 14px; line-height: 1.5; zoom: var(--yz-zoom,1);
+}
+.yz-jobs::backdrop { background: #0307089c }
+.yz-jobs :is(header,section,.yz-job-info) {display:flex;align-items:center;justify-content:space-between;gap:10px}
+.yz-jobs header { font-size: 18px; margin-bottom: 8px }
+.yz-jobs button {
+  min-height: 44px; min-width: 92px; padding: 0 10px; border-radius: 14px;
+  background: #86e6c81a; color: #90efd0; border: none; font-size: 14px; font-weight: 600;
+}
+.yz-jobs button:active {background:#86e6c833}
+.yz-jobs button:disabled {opacity: .42}
+.yz-jobs .yz-download {background:#86e6c8;color:#102724}
+.yz-jobs .yz-download:active {background:#63cdae}
+.yz-jobs header button { min-width: 44px; margin-right: -8px; font-size: 24px; background: none; color: #adc0be }
+.yz-jobs section { border-top: 1px solid #ffffff12; padding: 14px 0 }
+.yz-jobs section div { min-width: 0 }
+.yz-jobs section p { color:#abbab9; margin:4px 0 0; font-size:12px; overflow-wrap:anywhere }
+.yz-jobs b, .yz-jobs [data-transfer] {color:#86e6c8;font-variant-numeric:tabular-nums}
+.yz-jobs [data-transfer]:not(:empty) {margin:0 0 12px;font-size:13px}
+.yz-jobs progress {display:block;width:100%;height:6px;border:0;margin:9px 0 16px;accent-color:#86e6c8}
+.yz-jobs progress::-webkit-progress-bar {background:#2c393b;border-radius:8px}
+.yz-jobs progress::-webkit-progress-value {background:#86e6c8;border-radius:8px}
+.yz-picker > button {
+  display:flex; align-items:center; justify-content:space-between; width:100%;
+  background:#ffffff08; color:#e0e9ea; margin-top:8px; padding:0 16px; min-height:54px; font-size:16px;
+}
+.yz-picker > button[aria-pressed=true] { background:#86e6c81a; color:#86e6c8 }
+.yz-picker > button[aria-pressed=true]::after { content:'✓' }
+.yz-jobs [hidden] { display:none !important }
+.yz-search { display:flex; flex-direction:column; height:min(620px,80dvh); min-height:200px }
+.yz-search header button:first-child { margin-left:-8px; margin-right:0; font-size:30px }
+.yz-search :is(form,.yz-providers) {display:flex; gap:8px; margin-bottom:12px}
+.yz-search form button { min-width:66px; background:#86e6c8; color:#102724 }
+.yz-providers button { flex:1; background:#ffffff08; color:#aec0bf }
+.yz-providers button[aria-pressed=true] {background:#86e6c81a; color:#86e6c8}
+.yz-search input {
+  min-width:0; width:100%; font-size:16px; line-height:1.4; height:44px;
+  padding:0 12px; border:1px solid #ffffff24; border-radius:12px; color:#fff; background:#0d1517;
+}
+.yz-search input:focus {outline:1px solid #86e6c8}
+.yz-search p { font-size:13px; color:#aebebf; overflow-wrap:anywhere; margin:0 0 8px }
+.yz-search [role=status] { color:#86e6c8 }
+.yz-results { min-height:0; overflow-y:auto; overscroll-behavior:contain; overflow-wrap:anywhere }
+.yz-results > button {display:block; width:100%; margin:6px 0; text-align:left}
+.yz-results > div {border-top:1px solid #ffffff14; padding:14px 0}
+.yz-results strong {display:block; margin-bottom:5px}
+.yz-results button + button { margin-left:8px }
+.yz-results input { margin-top:8px }
+@media(max-height:430px){
+  .yz-search {height:auto}
+  .yz-results {overflow:visible}
+}
+html.yz-narrow [data-ui-mobile-sider] .yz-import {
+  min-height: 40px; width: 100%; font-size: 13px; font-weight: 600;
+  background: #86e6c817; color: #96e8ce; border-radius: 12px;
+}
+html.yz-narrow [data-ui-mobile-sider] .yz-import:disabled { opacity: .55 }
+html.yz-narrow [data-ui-mobile-sider] .yz-import:active { background: #86e6c832 }
+html.yz-narrow [data-ui-mobile-sider] .yz-scrape {
+  display: block; color: #96e8ce; font-size: 12px; line-height: 1.55; margin: 2px 4px 4px;
+  overflow-wrap: anywhere;
+}
+.yz-phone .ui-header { top: 0; padding: 6px 10px 9px; background: #121719f7 }
+.yz-phone .ui-header__content {
+  width: 100%; min-width: 0; padding: 0; margin: 0;
+  height: auto; display: flex; flex-wrap: wrap; gap: 6px;
+  overflow: visible; align-items: center; justify-content: flex-start;
+}
+.yz-phone .ui-header__content::before { display:none }
+.yz-phone .ui-header__start { margin: 0; min-width: 0; flex: 1 1 0; overflow: hidden }
+.yz-phone .ui-header__end { display: flex; flex: 1 1 100%; flex-wrap: wrap; min-width: 0; gap: 6px }
+.yz-phone .ui-header__end > label { min-width: 0; width: auto; flex: 1 1 0; height: 44px; border-radius: 13px }
+.yz-phone .ui-header input { font-size: 16px !important; min-width: 0 }
+.yz-phone .ui-header input::placeholder { font-size: 13px }
+.yz-phone .ui-header__end > button, .yz-phone .ui-header__end > div:has(select) {
+  min-height: 44px; max-width: 100%; border-radius: 13px; font-size: 13px;
+}
+.yz-phone .ui-header__end > button[aria-label] { min-width: 44px; padding-inline: 0 }
+.yz-phone.yz-wall .ui-header__start { margin-left: 44px; height: 44px }
+.yz-phone.yz-wall .ui-header__start nav { overflow: hidden }
+.yz-phone.yz-wall .ui-header__start nav span { min-width: 0; letter-spacing: 0 }
+.yz-phone.yz-wall .ui-header__start nav span.tabular-nums { color: #a2b6b1 }
+.yz-phone.yz-wall .ui-header__end { display: contents }
+.yz-phone.yz-wall .ui-header__end > * { order: 4 }
+.yz-phone.yz-wall .ui-header__end > div:has(select):not([title]) {
+  display: inline-flex; order: 1; padding: 0 0 0 5px; gap: 0;
+  background: var(--yz-surface); border: none;
+}
+.yz-phone .ui-header select { font-size: 13px; height: 42px; max-width: 100% }
+.yz-phone .ui-header select + button { width: 36px; height: 42px }
+/* Reserve the chevron separately. ArkWeb's native select arrow varies with device settings. */
+.yz-phone.yz-wall .ui-header__end > div:not([title]):has(select) {
+  flex: none; position: relative; padding: 0;
+}
+.yz-phone.yz-wall .ui-header__end > div:not([title]) > select {
+  -webkit-appearance: none; appearance: none; box-sizing: border-box;
+  width: calc(5em + 25px); max-width: none; flex: none; padding: 0 18px 0 7px;
+  line-height: normal; font-size: 14px; letter-spacing: normal; white-space: nowrap;
+  background: linear-gradient(45deg,transparent 49%,currentColor 50% 72%,transparent 73%) right 10px center / 5px 5px no-repeat,
+              linear-gradient(135deg,transparent 27%,currentColor 28% 51%,transparent 52%) right 5px center / 5px 5px no-repeat;
+}
+.yz-phone.yz-wall .ui-header__end > div:not([title]) > select + button { flex: none }
+.yz-phone.yz-wall .ui-header__end > label,
+.yz-phone.yz-wall .ui-header__end > button[aria-label]:not(.hidden) { order: 3; background-color: var(--yz-surface) }
+.yz-phone.yz-wall .ui-header__end > button[aria-label]:not(.hidden) { width: 44px }
+.yz-phone.yz-wall .ui-header__end > button[aria-label] span.hidden { display: none }
+.yz-phone .yz-break { flex-basis: 100%; height: 0; margin-bottom: -6px; order: 2 }
+.yz-phone .yz-btn {
+  order: 1; background: var(--yz-surface); height: 44px; min-width: 44px;
+  color: #ebf6f1; font-size: 14px; border-radius: 13px;
+  font-weight: 600; border: none; padding: 0 7px; cursor: pointer;
+}
+.yz-phone .yz-btn[aria-expanded=true] { color: var(--yz-mint) }
+.yz-phone.yz-wall [data-yz-clear-source], .yz-phone .yz-options {display:none}
+.yz-phone.yz-wall .yz-open .yz-options {
+  order:4; flex:1 0 100%; display:flex; align-items:center; justify-content:space-between;
+  gap:8px; border-top:1px solid #ffffff12; padding-top:8px; margin:2px 0;
+}
+.yz-phone .yz-options > div {display:flex;gap:2px;background:#20282c;border-radius:13px;padding:2px}
+.yz-phone .yz-options button {
+  min-width:60px; min-height:42px; border-radius:11px; font-size:14px; padding:0 12px;
+  color:#b8c8c6; border:0; background:transparent;
+}
+.yz-phone .yz-options [aria-pressed=true] {background:#334d49;color:#96e8ce;font-weight:600}
+.yz-phone .yz-options .yz-clear {background:#20282c;color:#edf5f4;min-height:44px}
+.yz-phone .yz-options .yz-clear:disabled {opacity:.45}
+.yz-phone .yz-btn:active { background: #364849 }
+.yz-phone.yz-wall .ui-header__end > :is(.hidden,[title]:has(select),button:not([aria-label])) {
+  display: none;
+}
+.yz-phone.yz-wall .yz-open .ui-header__end > :is(.hidden,[title]:has(select),button:not([aria-label])):not(div:has(select):not([title])) {
+  display: inline-flex; flex-shrink: 1; order:5;
+}
+.yz-phone.yz-wall .ui-header__end > div:has(select):not([title]) { display: inline-flex }
+.yz-phone.yz-wall section > .grid[style*="grid-template-columns"] {
+  grid-template-columns: repeat(var(--yz-cols), minmax(0, 1fr)) !important;
+  gap: 12px 9px !important;
+}
+.yz-phone article[data-drag-select-key] {
+  min-width: 0; border-radius: 14px; padding: 0;
+  background: #1b2024; user-select: none; -webkit-touch-callout: none;
+}
+.yz-phone article[data-drag-select-key] > div:first-child { border-radius: 14px 14px 0 0; box-shadow: none }
+.yz-phone article[data-drag-select-key] > div:nth-child(2) { padding: 9px 10px; gap: 4px }
+.yz-phone article[data-drag-select-key] h3 { font-size: 14px; min-height: 0; line-height: 1.4 }
+.yz-phone article[data-drag-select-key] .lib-card-badge { font-size: 11px }
+.yz-phone article[data-drag-select-key] img[draggable=false] { -webkit-user-drag: none }
+.yz-phone article[data-drag-select-key] > div:first-child:has(.animate-spin)::after,
+.yz-phone article[data-drag-select-key] > div:first-child:has(img[data-yz-broken])::after {
+  content: "刮削中"; position: absolute; left: 0; right: 0; top: 50%; transform: translateY(-50%);
+  color: var(--yz-mint); text-align: center; font-size: 13px; pointer-events: none;
+}
+.yz-phone article[data-drag-select-key] > div:first-child:has(img[data-yz-broken])::after { content:"封面加载失败"; color:#ffc69b }
+.yz-phone article[data-drag-select-key] :is(img[data-yz-broken],.animate-spin) { visibility: hidden }
+.yz-phone article[data-drag-select-key] > div:first-child:has(.animate-spin) > div:first-child > span { display:none }
+.yz-phone.yz-three article[data-drag-select-key] > div:nth-child(2) { padding: 7px }
+.yz-phone.yz-three article[data-drag-select-key] h3 { font-size: 13px }
+.yz-phone.yz-three article[data-drag-select-key] > div:nth-child(2) > div:not(:first-child) { display: none }
+.yz-phone.yz-three article[data-drag-select-key] .lib-card-badge { font-size:10px; padding:2px 4px }
+.yz-phone.yz-three { --yz-cols: 3 }
+@media (max-width: 459px) {
+  .yz-phone.yz-wall .ui-header__start nav span.tabular-nums { display:none }
+  .yz-phone.yz-wall .ui-header__start nav span { font-size: 15px; padding-inline: 2px }
+  .yz-phone .ui-header__end > div[title] select { max-width: 82px }
+}
+@media (max-width: 374px) {
+  .yz-phone .ui-header__content { column-gap: 4px }
+  .yz-phone .ui-header__end > div[title] select { max-width: 75px; padding-inline: 0 }
+  .yz-phone.yz-wall .ui-header__end > div:not([title]) > select { font-size: 13px }
+  .yz-phone .ui-header select + button { width: 32px }
+}
+@media (max-width: 339px) {
+  .yz-phone.yz-wall .ui-header__start { flex-basis: 0; margin-left: 42px }
+  .yz-phone.yz-wall .ui-header__start nav span { font-size: 13px }
+  .yz-phone .ui-header select + button { width: 27px }
+  .yz-phone .ui-header__end > label { padding: 0 6px }
+}
