@@ -1,0 +1,4 @@
+# Keep pinned dependency hashes and generated resources stable across platforms.
+* text=auto eol=lf
+*.png binary
+*.jpg binary
